@@ -67,6 +67,7 @@ h1{font-size:2.1rem;margin-bottom:6px}
 @keyframes fly{to{transform:translateY(-110vh) translateX(var(--dx));opacity:0}}
 #cv{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 @media (prefers-reduced-motion:reduce){.bear,.arm{animation:none}}
+#mt{width:100%;min-height:110px;border-radius:14px;border:2px solid var(--rose);padding:12px;font:inherit;background:var(--paper);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -112,12 +113,15 @@ h1{font-size:2.1rem;margin-bottom:6px}
   <h2 class="big">Ура! Би чамд хайртай! 💖</h2>
   <div class="polaroid" id="pol"><img id="img" alt="Хамт авахуулсан зураг"><span>Бид хоёр 💞</span></div>
   <label class="upload">📷 Хамт авахуулсан зургаа нэм<input type="file" id="file" accept="image/*"></label>
+  <div id="mb" style="display:none;width:min(100%,420px);margin-top:20px"><textarea id="mt" maxlength="500" placeholder="Сэтгэлийн үгээ энд бичээрэй 💌"></textarea><button class="btn" id="ms" style="margin-top:10px">Илгээх 💌</button><p id="mo"></p></div>
 </section>
 
 <script>
 /* ===== Энд өөрийнхөөрөө засаарай ===== */
+var DB="";
+function log(type,d){if(!DB)return;try{fetch(DB+"/log.json",{method:"POST",body:JSON.stringify({t:Date.now(),type:type,d:d||""})})}catch(e){}}
 var CONFIG={
-  code:"1004",
+  codes:["0616","1004"],
   name:"Энхжаргал",
   hint:"Hint: Бидний анх уулзсан өдөр",
   letter:"Чи бол миний амьдралын хамгийн гоё учрал.\n\n10.04-ний өдөр чамтай анх уулзсан мөчөөс миний өдрүүд өөр болсон.\n\nЧамтай хамт байх мөч бүр миний өдрийг илүү гэрэлтэй, илүү дулаахан болгодог. Чиний инээмсэглэл, чиний дуу хоолой, чиний энгийн нэг “сайн уу” гэх үг ч миний зүрхийг догдлуулдаг.\n\nЗөвхөн өнөөдөр биш, ирэх бүх өдрүүдийг чамтай хуваалцмаар байна. Тиймээс нэг л зүйл асууя..."
@@ -144,12 +148,12 @@ function press(k){
   if(buf.length===4)setTimeout(check,180);
 }
 function check(){
-  if(buf===CONFIG.code){
+  if(CONFIG.codes.indexOf(buf)>-1){log("open",buf);
     $("hint").textContent="";$("lk").textContent="🔓";$("env").classList.add("open");
     setTimeout(function(){show("s2");start()},1500);
   }else{
     var e=$("env");e.classList.remove("shake");void e.offsetWidth;e.classList.add("shake");
-    $("hint").textContent=CONFIG.hint;buf="";paint();
+    log("wrong",buf);$("hint").textContent=CONFIG.hint;buf="";paint();
     if(navigator.vibrate)navigator.vibrate(120);
   }
 }
@@ -196,14 +200,15 @@ no.addEventListener("pointerdown",dodge);
 no.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse")dodge()});
 no.addEventListener("click",dodge);
 /* Баяр */
-yes.onclick=function(){
+yes.onclick=function(){log("yes","Үгүй товч "+tries+" удаа оролдсон");
   no.style.display="none";show("s3");hearts(60,true);confetti();
   var n=0,iv=setInterval(function(){confetti();hearts(14,true);if(++n>3)clearInterval(iv)},1800);
 };
 $("file").onchange=function(e){
   var f=e.target.files[0];if(!f)return;
-  var r=new FileReader();r.onload=function(){$("img").src=r.result;$("pol").style.display="block"};r.readAsDataURL(f);
+  var r=new FileReader();r.onload=function(){$("img").src=r.result;$("pol").style.display="block";$("mb").style.display="block";log("photo")};r.readAsDataURL(f);
 };
+$("ms").onclick=function(){var v=$("mt").value.trim();if(!v)return;log("message",v);$("mo").textContent="Илгээгдлээ 💗";$("ms").disabled=true;$("mt").disabled=true};
 /* Confetti */
 var cv=$("cv"),cx=cv.getContext("2d"),ps=[],raf=0;
 function size(){cv.width=innerWidth;cv.height=innerHeight}size();addEventListener("resize",size);

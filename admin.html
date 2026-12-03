@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin</title>
+<style>:root{--bg:#fff3f8;--ink:#5b2a3f;--card:#fff;--a:#e8588a}@media(prefers-color-scheme:dark){:root{--bg:#1c1018;--ink:#ffe3ee;--card:#38222f}}
+[hidden]{display:none!important}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:20px;display:flex;justify-content:center}
+main{width:100%;max-width:560px}.card{background:var(--card);border-radius:14px;padding:14px 16px;margin:10px 0;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+input,button{font:inherit;padding:12px 16px;border-radius:12px;border:2px solid var(--a)}button{background:var(--a);color:#fff;cursor:pointer}small{opacity:.7;display:block}</style></head><body><main>
+<h2>🔐 Admin</h2>
+<div id="lg"><input id="pw" type="password" inputmode="numeric" maxlength="4" placeholder="4 оронтой код"> <button id="go">Нэвтрэх</button><p id="er"></p></div>
+<div id="ad" hidden><button id="rf">🔄 Шинэчлэх</button><div id="ls"></div></div>
+<script>
+var DB="",ADMIN="7391";
+var $=function(i){return document.getElementById(i)};
+$("go").onclick=function(){if($("pw").value===ADMIN){$("lg").hidden=true;$("ad").hidden=false;load()}else $("er").textContent="Буруу код"};
+$("rf").onclick=load;
+var L={open:"🔓 Нээсэн (код)",wrong:"❌ Буруу код",yes:"💖 ТИЙМ дарсан",photo:"📷 Зураг нэмсэн",message:"💌 Сэтгэлийн үг"};
+function load(){var ls=$("ls");ls.textContent="Ачаалж байна...";
+fetch(DB+"/log.json").then(function(r){return r.json()}).then(function(d){
+ls.textContent="";var a=Object.keys(d||{}).map(function(k){return d[k]}).sort(function(x,y){return y.t-x.t});
+if(!a.length){ls.textContent="Одоогоор түүх алга";return}
+a.forEach(function(e){var c=document.createElement("div");c.className="card";
+var b=document.createElement("b");b.textContent=(L[e.type]||e.type)+(e.d?": "+e.d:"");
+var s=document.createElement("small");s.textContent=new Date(e.t).toLocaleString("mn-MN",{timeZone:"Asia/Ulaanbaatar"});
+c.appendChild(b);c.appendChild(s);ls.appendChild(c)})
+}).catch(function(){ls.textContent="Алдаа: DB хаяг буруу эсвэл rules хаалттай"})}
+</script></main></body></html>
