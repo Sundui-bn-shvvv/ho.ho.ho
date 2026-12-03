@@ -10,6 +10,7 @@ input,button{font:inherit;padding:12px 16px;border-radius:12px;border:2px solid 
 var $=function(i){return document.getElementById(i)},CODE="";
 $("go").onclick=function(){CODE=$("pw").value;load()};
 $("rf").onclick=load;
+if(location.hash.length>1){CODE=location.hash.slice(1);load()}
 var L={open:"🔓 Нээсэн (код)",wrong:"❌ Буруу код",yes:"💖 ТИЙМ дарсан",photo:"📷 Зураг нэмсэн",message:"💌 Сэтгэлийн үг"};
 function load(){var ls=$("ls");ls.textContent="Ачаалж байна...";
 fetch("/api/history",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:CODE})}).then(function(r){return r.json().then(function(d){return{s:r.status,d:d}})}).then(function(x){
