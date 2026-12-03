@@ -118,8 +118,7 @@ h1{font-size:2.1rem;margin-bottom:6px}
 
 <script>
 /* ===== Энд өөрийнхөөрөө засаарай ===== */
-var DB="";
-function log(type,d){if(!DB)return;try{fetch(DB+"/log.json",{method:"POST",body:JSON.stringify({t:Date.now(),type:type,d:d||""})})}catch(e){}}
+function log(type,d){try{fetch("/api/log",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:type,d:d||""})})}catch(e){}}
 var CONFIG={
   codes:["0616","1004"],
   name:"Энхжаргал",
