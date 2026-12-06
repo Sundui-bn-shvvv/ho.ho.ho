@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Чамд</title>
+<style>
+:root{--bg:#f6efe4;--ink:#2a2832;--in:#e3ebdd;--out:#e8695d;--mute:#8b8478}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:30rem;height:100%;margin:0 auto;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 1rem env(safe-area-inset-bottom)}
+.top{padding:1.1rem 0 .9rem;text-align:center;font-size:.8rem;color:var(--mute);border-bottom:1px solid rgba(42,40,50,.1)}
+.top b{display:inline-block;width:.5rem;height:.5rem;border-radius:50%;background:#6fbf73;margin-right:.4rem}
+#feed{flex:1;overflow-y:auto;padding:1.2rem 0;display:flex;flex-direction:column;gap:.55rem;scroll-behavior:smooth}
+.m{max-width:84%;padding:.75rem 1rem;border-radius:1.2rem 1.2rem 1.2rem .3rem;background:var(--in);line-height:1.5;font-size:1.02rem;animation:pop .35s ease-out both}
+.m.big{background:var(--out);color:#fff;font-size:1.12rem;font-weight:600;padding:.95rem 1.15rem}
+.t{display:flex;gap:.3rem;width:3.6rem;padding:.9rem 1rem}
+.t i{width:.45rem;height:.45rem;border-radius:50%;background:var(--mute);animation:b 1s infinite}
+.t i:nth-child(2){animation-delay:.15s}.t i:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}}
+.bar{padding:.8rem 0 1rem;text-align:center;min-height:4.2rem}
+button{font:inherit;font-size:.95rem;color:var(--ink);background:transparent;border:1.5px solid var(--ink);border-radius:2rem;padding:.6rem 1.4rem;cursor:pointer}
+button:active{transform:scale(.96)}
+button:focus-visible{outline:3px solid var(--out);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.m,.t i{animation:none}#feed{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><b></b>Хайртай чамдаа❤️</div>
+  <div id="feed" aria-live="polite"></div>
+  <div class="bar"><button id="btn" type="button" hidden>Дахин унших</button></div>
+</div>
+<script>
+(function(){
+  var msgs=[
+    "Чөлөөтэй байж сурсан хүнд гэнэт хяналтад орох хэцүү байгааг чинь маш сайн ойлгож байна аа.",
+    "Гэхдээ битгий их стресстээрэй. Энэ бол түр зуурын л зүйл.",
+    "Би чамайг цагт нь хүргэж өгч, аав ээжийн чинь санааг зовоохгүйгээр хэдүүлээ гоё зохицуулчихна.",
+    "Хамгийн гол нь ирээдүйд хоёулаа өөрсдийнхөөрөө тусдаа гарч, хамтдаа амьдарна шүү дээ.",
+    "Тэр болтол би үргэлж чиний дэргэд, хамгийн түшигтэй хүн чинь байх болно оо."
+  ];
+  var feed=document.getElementById('feed'),btn=document.getElementById('btn');
+  function add(txt,cls){var d=document.createElement('div');d.className='m'+(cls?' '+cls:'');d.textContent=txt;feed.appendChild(d);feed.scrollTop=feed.scrollHeight;return d}
+  function typing(){var d=document.createElement('div');d.className='m t';d.innerHTML='<i></i><i></i><i></i>';feed.appendChild(d);feed.scrollTop=feed.scrollHeight;return d}
+  function run(){
+    feed.innerHTML='';btn.hidden=true;
+    var k=0;
+    (function next(){
+      if(k>=msgs.length){btn.hidden=false;return}
+      var t=typing(),m=msgs[k],last=k===msgs.length-1;
+      setTimeout(function(){t.remove();add(m,last?'big':'');k++;setTimeout(next,500)},900+m.length*18);
+    })();
+  }
+  btn.addEventListener('click',run);
+  run();
+})();
+</script>
+</body>
+</html>
