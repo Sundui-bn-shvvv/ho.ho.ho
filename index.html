@@ -3,229 +3,217 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Чамд зориулсан захидал 💌</title>
+<meta name="color-scheme" content="dark">
+<title>Шинэ жилийн бэлэг 🎁</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg1:#ffdfeb;--bg2:#f1e6ff;--ink:#6b2347;--rose:#ff6b9d;--deep:#e84a82;--paper:#fffafc;--env:#f7b8cf;--env2:#ffd0e1;--grey:#a9a2a8;--shadow:rgba(232,74,130,.25);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2b1021;--bg2:#1b0b14;--ink:#ffd9e8;--paper:#3a1a2c;--env:#b04a76;--env2:#d0678f;--grey:#8b8189;--shadow:rgba(0,0,0,.5)}}
-:root[data-theme="dark"]{--bg1:#2b1021;--bg2:#1b0b14;--ink:#ffd9e8;--paper:#3a1a2c;--env:#b04a76;--env2:#d0678f;--grey:#8b8189;--shadow:rgba(0,0,0,.5)}
+:root{--pink:#ff7eb3;--gold:#ffd37a;--ink:#fff4fa;--glass:rgba(255,255,255,.09);--line:rgba(255,255,255,.2)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
 html,body{margin:0;min-height:100%}
-body{font-family:"Nunito",system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;overflow-x:hidden}
+body{font-family:"Nunito",system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle at 50% 0,#4a2a7a,transparent 60%),linear-gradient(180deg,#0e1030,#2a1550 60%,#5a1f5e) fixed;overflow-x:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 .scene{min-height:100vh;min-height:100svh;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px 18px;text-align:center;position:relative;z-index:2}
-.scene.on{display:flex}
+.scene.on{display:flex;animation:in .7s ease backwards}
+@keyframes in{from{opacity:0;transform:translateY(24px)}}
 h1,h2{font-family:"Marck Script",cursive;font-weight:400;margin:0}
-h1{font-size:2.1rem;margin-bottom:6px}
-.sub{margin:0 0 22px;opacity:.8}
-/* envelope */
-.env{position:relative;width:min(78vw,300px);aspect-ratio:3/2;margin:0 auto 22px;filter:drop-shadow(0 12px 18px var(--shadow))}
-.env>*{position:absolute;inset:0}
-.env .back{background:var(--env);border-radius:10px}
-.env .front{background:var(--env2);border-radius:10px;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
-.env .flap{background:var(--env);border-radius:10px 10px 0 0;clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transition:transform .9s ease,opacity .6s .6s;z-index:3}
-.env .lock{inset:auto;left:50%;top:58%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:var(--paper);display:grid;place-items:center;font-size:22px;z-index:4;transition:opacity .5s .4s}
-.env.open .flap{transform:rotateX(180deg);opacity:0}
-.env.open .lock{opacity:0}
-.env.shake{animation:shake .45s}
-@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
-.dots{display:flex;gap:14px;justify-content:center;margin-bottom:8px}
-.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--deep);transition:background .15s}
-.dots i.f{background:var(--deep)}
-.hint{min-height:1.6em;color:var(--deep);font-weight:800;margin:4px 0 12px}
-.pad{display:grid;grid-template-columns:repeat(3,68px);gap:12px;justify-content:center}
-.pad button{height:68px;border-radius:50%;border:0;background:var(--paper);color:var(--ink);font:800 1.4rem "Nunito",sans-serif;box-shadow:0 4px 10px var(--shadow);cursor:pointer;transition:transform .1s}
-.pad button:active{transform:scale(.92)}
-.pad button:focus-visible,.btn:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+h1{font-size:clamp(2rem,8vw,2.8rem);color:var(--gold);text-shadow:0 0 18px rgba(255,211,122,.5)}
+h2{font-size:clamp(2rem,8vw,2.6rem);color:var(--pink)}
+.sub{opacity:.8;margin:6px 0 14px}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.btn{border:0;border-radius:999px;font:800 1.1rem "Nunito",sans-serif;padding:14px 30px;cursor:pointer;color:#fff;background:linear-gradient(135deg,#ff8fb4,#e84a82);box-shadow:0 8px 22px rgba(232,74,130,.45);transition:transform .1s}
+.btn:active{transform:scale(.95)}
+.btn:focus-visible,.pad button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+/* snow */
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+#snow i{position:absolute;top:-20px;color:#fff;opacity:.8;animation:fall linear infinite;font-style:normal}
+@keyframes fall{to{transform:translateY(110vh) translateX(40px)}}
+#cv{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+/* gift */
+.gift{width:min(60vw,200px);margin:8px 0}
+.gift #lid{transition:transform .9s ease;transform-origin:30% 60%}
+.gift.open #lid{transform:translate(18px,-46px) rotate(18deg)}
+.gift.shake{animation:sh .45s}
+@keyframes sh{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.dots{display:flex;gap:14px;justify-content:center;margin:6px 0}
+.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--gold);transition:background .15s}
+.dots i.f{background:var(--gold)}
+.hint{min-height:1.6em;color:var(--pink);font-weight:800;margin:4px 0 10px}
+.pad{display:grid;grid-template-columns:repeat(3,66px);gap:12px;justify-content:center}
+.pad button{height:66px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:800 1.4rem "Nunito",sans-serif;cursor:pointer}
+.pad button:active{background:rgba(255,255,255,.25)}
 /* letter */
-.letter{position:relative;border-top:6px solid var(--rose);background:var(--paper);width:min(100%,420px);padding:28px 24px;border-radius:14px;box-shadow:0 14px 30px var(--shadow);text-align:left;animation:rise .8s ease both}
-@keyframes rise{from{transform:translateY(40px) scale(.96);opacity:0}}
-.letter h2{font-size:2rem;color:var(--deep);margin-bottom:10px}
-.letter p{font-family:"Marck Script","Nunito",cursive;font-size:1.3rem;line-height:1.6;margin:0;min-height:12em;white-space:pre-line}
-.ask{display:none;margin-top:26px;width:100%;flex-direction:column;align-items:center}
-.ask.on{display:flex;animation:rise .7s ease backwards}
-.ask h2{font-size:2.4rem;margin:6px 0 16px}
-.bear{width:150px;animation:bob 2.4s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-8px) rotate(-2deg)}}
-.arm{transform-origin:50% 0;animation:wave 1.6s ease-in-out infinite}
-@keyframes wave{50%{transform:rotate(-14deg)}}
-.row{position:relative;width:100%;max-width:400px;height:300px}
-.btn{border:0;border-radius:999px;font:800 1.1rem "Nunito",sans-serif;padding:14px 30px;cursor:pointer;box-shadow:0 6px 14px var(--shadow)}
-#yes{background:linear-gradient(135deg,#ff7eb3,#e84a82);color:#fff;position:absolute;left:50%;top:8px;transform:translateX(-50%);white-space:nowrap;z-index:2;transition:font-size .25s,padding .25s}
-#no{background:#d9d4d8;color:#5e565c;position:absolute;left:50%;top:210px;transform:translateX(-50%);z-index:3;white-space:nowrap;touch-action:manipulation;transition:left .3s,top .3s}
+.letter{width:min(100%,430px);padding:26px 22px;text-align:left}
+.letter h2{margin-bottom:10px}
+.letter p{font-family:"Marck Script","Nunito",cursive;font-size:clamp(1.25rem,4.6vw,1.5rem);line-height:1.6;margin:0;min-height:11em;white-space:pre-line}
+/* game */
+#gm{position:relative;width:min(100%,420px);height:340px;overflow:hidden;margin-top:12px}
+.gh{position:absolute;top:-44px;font-size:2.2rem;background:none;border:0;cursor:pointer;animation:drop linear forwards;padding:6px}
+@keyframes drop{to{transform:translateY(400px)}}
+.bar{width:min(100%,420px);height:12px;border-radius:99px;background:var(--glass);border:1px solid var(--line);margin-top:12px;overflow:hidden}
+.bar b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--gold));transition:width .25s}
+.link{background:none;border:0;color:var(--ink);opacity:.7;text-decoration:underline;margin-top:12px;font:inherit;cursor:pointer}
+/* ask */
+.couple{width:min(78vw,260px)}
+.hrt{transform-origin:120px 62px;animation:beat 1.2s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.35)}}
+.row{position:relative;width:100%;max-width:400px;height:270px}
+#yes{position:absolute;left:50%;top:8px;transform:translateX(-50%);white-space:nowrap;z-index:2;transition:font-size .25s,padding .25s}
+#no{position:absolute;left:50%;top:190px;transform:translateX(-50%);white-space:nowrap;z-index:3;border:0;border-radius:999px;font:800 1.05rem "Nunito",sans-serif;padding:13px 26px;cursor:pointer;background:#cfc8d6;color:#4b4352;touch-action:manipulation;transition:left .3s,top .3s}
 #no.run{transform:none}
 /* party */
-.big{font-size:2.6rem;margin-bottom:14px}
-.polaroid{background:#fff;padding:12px 12px 36px;border-radius:6px;box-shadow:0 12px 24px var(--shadow);transform:rotate(-3deg);width:min(78vw,280px);display:none}
+.polaroid{background:#fff;padding:12px 12px 34px;border-radius:6px;box-shadow:0 12px 30px rgba(0,0,0,.5);transform:rotate(-3deg);width:min(74vw,270px);margin-top:14px}
 .polaroid img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
 .polaroid span{display:block;margin-top:8px;font-family:"Marck Script",cursive;font-size:1.3rem;color:#6b2347}
-.upload{display:inline-block;margin-top:20px;background:var(--paper);color:var(--deep);border-radius:999px;padding:12px 22px;font-weight:800;box-shadow:0 4px 10px var(--shadow);cursor:pointer}
-.upload input{position:absolute;opacity:0;width:1px;height:1px}
-.upload:focus-within{outline:3px solid var(--deep);outline-offset:3px}
+.up{display:inline-block;margin-top:18px;padding:12px 22px;border-radius:999px;font-weight:800;color:var(--gold);border:1px solid var(--gold);cursor:pointer}
+.up input{position:absolute;opacity:0;width:1px;height:1px}
+.up:focus-within{outline:3px solid var(--gold);outline-offset:3px}
+#mt{width:100%;min-height:110px;border-radius:16px;border:1px solid var(--line);padding:12px;font:inherit;background:var(--glass);color:var(--ink)}
 .heart{position:fixed;bottom:-40px;z-index:1;pointer-events:none;animation:fly linear forwards}
 @keyframes fly{to{transform:translateY(-110vh) translateX(var(--dx));opacity:0}}
-#cv{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
-@media (prefers-reduced-motion:reduce){.bear,.arm{animation:none}}
-#mt{width:100%;min-height:110px;border-radius:14px;border:2px solid var(--rose);padding:12px;font:inherit;background:var(--paper);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.hrt,#snow i{animation:none}}
 </style>
 </head>
 <body>
+<div id="snow" aria-hidden="true"></div>
 <canvas id="cv"></canvas>
 
 <section class="scene on" id="s1">
-  <h1>Чамд нэг захидал байна</h1>
+  <h1>Шинэ жилийн бэлэг 🎄</h1>
   <p class="sub">Нээхийн тулд 4 оронтой код оруул</p>
-  <div class="env" id="env"><div class="back"></div><div class="front"></div><div class="flap"></div><div class="lock" id="lk">🔒</div></div>
-  <div class="dots" id="dots" aria-label="Код"><i></i><i></i><i></i><i></i></div>
+  <svg class="gift" id="gift" viewBox="0 0 160 150" aria-hidden="true">
+    <rect x="30" y="70" width="100" height="72" rx="6" fill="#e8406f"/>
+    <rect x="72" y="70" width="16" height="72" fill="#ffd37a"/>
+    <circle cx="80" cy="106" r="15" fill="#fff4fa"/><text x="80" y="112" font-size="16" text-anchor="middle">🔒</text>
+    <g id="lid"><rect x="22" y="48" width="116" height="26" rx="6" fill="#ff7aa0"/><rect x="72" y="48" width="16" height="26" fill="#ffd37a"/>
+    <ellipse cx="62" cy="40" rx="20" ry="12" fill="#ffd37a" transform="rotate(-20 62 40)"/><ellipse cx="98" cy="40" rx="20" ry="12" fill="#ffd37a" transform="rotate(20 98 40)"/><circle cx="80" cy="46" r="7" fill="#f2b84b"/></g>
+  </svg>
+  <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
   <div class="hint" id="hint" role="status"></div>
   <div class="pad" id="pad"></div>
 </section>
 
 <section class="scene" id="s2">
-  <div class="letter">
-    <h2 id="to"></h2>
-    <p id="txt"></p>
-  </div>
-  <div class="ask" id="ask">
-    <svg class="bear" viewBox="0 0 160 160" aria-hidden="true">
-      <circle cx="38" cy="38" r="20" fill="#c98f6b"/><circle cx="122" cy="38" r="20" fill="#c98f6b"/>
-      <circle cx="38" cy="38" r="10" fill="#f4c7b0"/><circle cx="122" cy="38" r="10" fill="#f4c7b0"/>
-      <circle cx="80" cy="82" r="56" fill="#dba27d"/>
-      <ellipse cx="80" cy="102" rx="25" ry="19" fill="#f4c7b0"/>
-      <ellipse cx="80" cy="94" rx="8" ry="5.5" fill="#5a2d2d"/>
-      <path d="M80 99v7M70 108q10 8 20 0" stroke="#5a2d2d" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <circle cx="60" cy="76" r="6" fill="#3b1f1f"/><circle cx="100" cy="76" r="6" fill="#3b1f1f"/>
-      <circle cx="62" cy="74" r="2" fill="#fff"/><circle cx="102" cy="74" r="2" fill="#fff"/>
-      <circle cx="46" cy="96" r="8" fill="#ff9fbd" opacity=".6"/><circle cx="114" cy="96" r="8" fill="#ff9fbd" opacity=".6"/>
-      <g class="arm"><ellipse cx="134" cy="128" rx="11" ry="18" fill="#dba27d" transform="rotate(-25 134 128)"/>
-      <path d="M140 108c-6-10-18-2-8 8l8 6 8-6c10-10-2-18-8-8z" fill="#ff5c93" transform="translate(-4 -6) scale(.9)"/></g>
-    </svg>
-    <h2>Надтай үерхэх үү?</h2>
-    <div class="row" id="row">
-      <button class="btn" id="yes">Тийм 💗</button>
-      <button class="btn" id="no">Үгүй</button>
-    </div>
-  </div>
+  <div class="letter glass"><h2 id="to"></h2><p id="txt"></p></div>
+  <button class="btn" id="next" hidden style="margin-top:22px">Үргэлжлүүл →</button>
 </section>
 
 <section class="scene" id="s3">
-  <h2 class="big">Ура! Би чамд хайртай! 💖</h2>
-  <div class="polaroid" id="pol"><img id="img" alt="Хамт авахуулсан зураг"><span>Бид хоёр 💞</span></div>
-  <label class="upload">📷 Хамт авахуулсан зургаа нэм<input type="file" id="file" accept="image/*"></label>
-  <div id="mb" style="display:none;width:min(100%,420px);margin-top:20px"><textarea id="mt" maxlength="500" placeholder="Сэтгэлийн үгээ энд бичээрэй 💌"></textarea><button class="btn" id="ms" style="margin-top:10px">Илгээх 💌</button><p id="mo"></p></div>
+  <h2>Зүрх барь! 💗</h2>
+  <p class="sub">Унаж буй зүрхнүүдийг 8-ыг барь</p>
+  <div id="gm" class="glass"></div>
+  <div class="bar"><b id="pb"></b></div>
+  <button class="link" id="skip" hidden>Алгасах</button>
+</section>
+
+<section class="scene" id="s4">
+  <svg class="couple" viewBox="0 0 240 190" aria-hidden="true">
+    <rect x="52" y="104" width="52" height="76" rx="22" fill="#5b8def" transform="rotate(8 78 140)"/>
+    <rect x="136" y="104" width="52" height="76" rx="22" fill="#ff6b9d" transform="rotate(-8 162 140)"/>
+    <path d="M92 118 Q120 138 148 118" stroke="#ffd7b5" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <circle cx="98" cy="78" r="22" fill="#ffd7b5"/><circle cx="142" cy="78" r="22" fill="#ffd7b5"/>
+    <path d="M76 74 Q80 52 104 56 Q112 62 112 70 Q96 62 76 74Z" fill="#2b1b2e"/><path d="M164 74 Q160 50 136 56 Q128 62 128 70 Q144 62 164 74Z" fill="#6b3a2a"/>
+    <path d="M78 62 L100 22 L116 58Z" fill="#e8302f"/><circle cx="100" cy="21" r="6" fill="#fff"/><rect x="76" y="58" width="42" height="9" rx="4" fill="#fff"/>
+    <path d="M162 62 L140 22 L124 58Z" fill="#e8302f"/><circle cx="140" cy="21" r="6" fill="#fff"/><rect x="122" y="58" width="42" height="9" rx="4" fill="#fff"/>
+    <g class="hrt"><path d="M120 70 C106 58 108 48 114 48 C118 48 120 52 120 54 C120 52 122 48 126 48 C132 48 134 58 120 70Z" fill="#ff3d77"/></g>
+  </svg>
+  <h2>Надтай үерхэх үү?</h2>
+  <div class="row" id="row">
+    <button class="btn" id="yes">Тийм 💗</button>
+    <button id="no">Үгүй</button>
+  </div>
+</section>
+
+<section class="scene" id="s5">
+  <h2 style="font-size:2.6rem">Ура! Би чамд хайртай! 💖</h2>
+  <p class="sub">Шинэ жилийг хамт угтъя 🎆</p>
+  <div class="polaroid" id="pol" hidden><img id="img" alt="Хамт авахуулсан зураг"><span>Бид хоёр 💞</span></div>
+  <label class="up">📷 Хамт авахуулсан зургаа нэм<input type="file" id="file" accept="image/*"></label>
+  <div id="mb" hidden style="width:min(100%,420px);margin-top:20px"><textarea id="mt" maxlength="500" placeholder="Сэтгэлийн үгээ энд бичээрэй 💌"></textarea><button class="btn" id="ms" style="margin-top:10px">Илгээх 💌</button><p id="mo"></p></div>
 </section>
 
 <script>
 /* ===== Энд өөрийнхөөрөө засаарай ===== */
-function log(type,d){try{fetch("/api/log",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:type,d:d||""})})}catch(e){}}
 var CONFIG={
-  codes:["0616","1004","1020"],
+  codes:["0616","1004"],
   name:"Энхжаргал",
   hint:"Hint: Бидний анх уулзсан өдөр",
-  letter:"Чи бол миний амьдралын хамгийн гоё учрал.\n\n10.04-ний өдөр чамтай анх уулзсан мөчөөс миний өдрүүд өөр болсон.\n\nЧамтай хамт байх мөч бүр миний өдрийг илүү гэрэлтэй, илүү дулаахан болгодог. Чиний инээмсэглэл, чиний дуу хоолой, чиний энгийн нэг “сайн уу” гэх үг ч миний зүрхийг догдлуулдаг.\n\nЗөвхөн өнөөдөр биш, ирэх бүх өдрүүдийг чамтай хуваалцмаар байна. Тиймээс нэг л зүйл асууя..."
+  letter:"Шинэ жил ойртож байна. Өнгөрсөн жилийн хамгийн гоё зүйл бол чамтай уулзсан минь.\n\nЧиний инээмсэглэл, чиний дуу хоолой миний өдөр бүрийг дулаахан болгодог. Ирэх жилийг чамтай хамт, чиний гарыг атгаад угтмаар байна.\n\nТиймээс нэг л зүйл асууя..."
 };
 /* ===================================== */
 var $=function(i){return document.getElementById(i)};
+function log(type,d){try{fetch("/api/log",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:type,d:d||""})})}catch(e){}}
 var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
-var buf="";
-var pad=$("pad"),dots=$("dots").children;
-["1","2","3","4","5","6","7","8","9","","0","⌫"].forEach(function(k){
-  var b=document.createElement("button");
-  if(!k){b.style.visibility="hidden";b.tabIndex=-1}else{b.textContent=k;b.onclick=function(){press(k)}}
-  pad.appendChild(b);
-});
-document.addEventListener("keydown",function(e){
-  if(!$("s1").classList.contains("on"))return;
-  if(/^\d$/.test(e.key))press(e.key);else if(e.key==="Backspace")press("⌫");
-});
-function paint(){for(var i=0;i<4;i++)dots[i].classList.toggle("f",i<buf.length)}
-function press(k){
-  if(k==="⌫"){buf=buf.slice(0,-1);paint();return}
-  if(buf.length>=4)return;
-  buf+=k;paint();
-  if(buf.length===4)setTimeout(check,180);
-}
-function check(){
-  if(CONFIG.codes.indexOf(buf)>-1){log("open",buf);
-    $("hint").textContent="";$("lk").textContent="🔓";$("env").classList.add("open");
-    setTimeout(function(){show("s2");start()},1500);
-  }else{
-    var e=$("env");e.classList.remove("shake");void e.offsetWidth;e.classList.add("shake");
-    log("wrong",buf);$("hint").textContent=CONFIG.hint;buf="";paint();
-    if(navigator.vibrate)navigator.vibrate(120);
-  }
-}
 function show(id){document.querySelectorAll(".scene").forEach(function(s){s.classList.toggle("on",s.id===id)});window.scrollTo(0,0)}
-function start(){
+/* цас */
+(function(){var s=$("snow");for(var i=0;i<34;i++){var f=document.createElement("i");f.textContent=Math.random()<.5?"❄":"•";f.style.left=Math.random()*100+"vw";f.style.fontSize=(8+Math.random()*14)+"px";f.style.animationDuration=(7+Math.random()*9)+"s";f.style.animationDelay=(-Math.random()*12)+"s";s.appendChild(f)}})();
+/* код */
+var buf="",dots=$("dots").children;
+["1","2","3","4","5","6","7","8","9","","0","⌫"].forEach(function(k){var b=document.createElement("button");if(!k){b.style.visibility="hidden";b.tabIndex=-1}else{b.textContent=k;b.onclick=function(){press(k)}}$("pad").appendChild(b)});
+document.addEventListener("keydown",function(e){if(!$("s1").classList.contains("on"))return;if(/^\d$/.test(e.key))press(e.key);else if(e.key==="Backspace")press("⌫")});
+function paint(){for(var i=0;i<4;i++)dots[i].classList.toggle("f",i<buf.length)}
+function press(k){if(k==="⌫"){buf=buf.slice(0,-1);paint();return}if(buf.length>=4)return;buf+=k;paint();if(buf.length===4)setTimeout(check,180)}
+function check(){
+  if(CONFIG.codes.indexOf(buf)>-1){log("open",buf);$("hint").textContent="";$("gift").classList.add("open");setTimeout(function(){show("s2");letter();hearts(8);setInterval(function(){hearts(1)},900)},1500)}
+  else{log("wrong",buf);var g=$("gift");g.classList.remove("shake");void g.getBoundingClientRect();g.classList.add("shake");$("hint").textContent=CONFIG.hint;buf="";paint();if(navigator.vibrate)navigator.vibrate(120)}
+}
+/* захидал */
+function letter(){
   $("to").textContent=CONFIG.name+"д зориулав";
-  setInterval(function(){hearts(1)},700);hearts(8);
-  var t=$("txt"),s=CONFIG.letter,i=0,done=false;
-  function end(){if(done)return;done=true;clearInterval(tm);t.textContent=s;$("ask").classList.add("on")}
-  var tm=setInterval(function(){i++;t.textContent=s.slice(0,i);if(i>=s.length)end()},reduce?1:34);
-  if(reduce)end();
+  var t=$("txt"),s=CONFIG.letter,i=0,done=false,tm;
+  function end(){if(done)return;done=true;clearInterval(tm);t.textContent=s;$("next").hidden=false}
+  tm=setInterval(function(){i++;t.textContent=s.slice(0,i);if(i>=s.length)end()},reduce?1:32);
   t.parentNode.addEventListener("click",end);
 }
-function hearts(n,burst){
-  for(var i=0;i<n;i++){
-    var h=document.createElement("span");h.className="heart";
-    h.textContent=["💗","💖","💕","🩷","💞"][Math.random()*5|0];
-    h.style.left=Math.random()*100+"vw";
-    h.style.fontSize=(14+Math.random()*(burst?30:18))+"px";
-    h.style.setProperty("--dx",(Math.random()*80-40)+"px");
-    h.style.animationDuration=(burst?3+Math.random()*3:6+Math.random()*5)+"s";
-    h.style.animationDelay=(burst?Math.random()*1.2:0)+"s";
-    h.addEventListener("animationend",function(){this.remove()});
-    document.body.appendChild(h);
-  }
+$("next").onclick=function(){show("s3");startGame()};
+/* тоглоом */
+var got=0,NEED=8,gi=null;
+function startGame(){got=0;$("pb").style.width="0";gi=setInterval(spawn,650);setTimeout(function(){$("skip").hidden=false},20000)}
+function spawn(){
+  var h=document.createElement("button");h.className="gh";h.textContent=["💗","💖","💝"][Math.random()*3|0];h.setAttribute("aria-label","Зүрх");
+  h.style.left=(4+Math.random()*80)+"%";h.style.animationDuration=(3+Math.random()*2)+"s";
+  h.onclick=function(){if(h.dataset.c)return;h.dataset.c=1;h.textContent="✨";got++;$("pb").style.width=Math.min(100,got/NEED*100)+"%";setTimeout(function(){h.remove()},250);if(got>=NEED)endGame()};
+  h.addEventListener("animationend",function(){h.remove()});$("gm").appendChild(h);
 }
-/* "Үгүй" товч */
+function endGame(){clearInterval(gi);gi=null;setTimeout(function(){show("s4")},500)}
+$("skip").onclick=endGame;
+/* Үгүй товч */
 var msgs=["Итгэлтэй байна уу?","Ахиад нэг бодооч","Болохгүй шүү хэхэ","Үнэхээр үү? 🥺","Зүрх минь шархална...","Чи миний хайр шүү 💗"];
 var tries=0,last=0,no=$("no"),yes=$("yes");
 function dodge(e){
-  if(e){e.preventDefault()}
+  if(e)e.preventDefault();
   var now=Date.now();if(now-last<350)return;last=now;
   no.textContent=msgs[tries%msgs.length];tries++;
   yes.style.fontSize=Math.min(1.1+tries*.15,2.2)+"rem";
   yes.style.padding=Math.min(14+tries*2,28)+"px "+Math.min(30+tries*4,48)+"px";
   no.classList.add("run");
-  var rr=$("row").getBoundingClientRect(),w=no.offsetWidth,h=no.offsetHeight,vw=rr.width,vh=rr.height,yb=yes.getBoundingClientRect(),yr={left:yb.left-rr.left,right:yb.right-rr.left,top:yb.top-rr.top,bottom:yb.bottom-rr.top},x,y,k=0;
-  do{
-    x=Math.random()*Math.max(1,vw-w);y=Math.random()*Math.max(1,vh-h);k++;
-  }while(k<60&&x<yr.right+8&&x+w>yr.left-8&&y<yr.bottom+8&&y+h>yr.top-8);
+  var rr=$("row").getBoundingClientRect(),w=no.offsetWidth,h=no.offsetHeight,yb=yes.getBoundingClientRect(),
+  yr={l:yb.left-rr.left,r:yb.right-rr.left,t:yb.top-rr.top,b:yb.bottom-rr.top},x,y,k=0;
+  do{x=Math.random()*Math.max(1,rr.width-w);y=Math.random()*Math.max(1,rr.height-h);k++}
+  while(k<60&&x<yr.r+8&&x+w>yr.l-8&&y<yr.b+8&&y+h>yr.t-8);
   no.style.left=x+"px";no.style.top=y+"px";
 }
 no.addEventListener("pointerdown",dodge);
 no.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse")dodge()});
 no.addEventListener("click",dodge);
 /* Баяр */
-yes.onclick=function(){log("yes","Үгүй товч "+tries+" удаа оролдсон");
-  no.style.display="none";show("s3");hearts(60,true);confetti();
-  var n=0,iv=setInterval(function(){confetti();hearts(14,true);if(++n>3)clearInterval(iv)},1800);
+yes.onclick=function(){
+  log("yes","Үгүй товч "+tries+" удаа оролдсон");show("s5");hearts(50,true);
+  var n=0,iv=setInterval(function(){burst(innerWidth*(.15+Math.random()*.7),innerHeight*(.12+Math.random()*.38));if(++n>16)clearInterval(iv)},550);
 };
 $("file").onchange=function(e){
   var f=e.target.files[0];if(!f)return;
-  var r=new FileReader();r.onload=function(){$("img").src=r.result;$("pol").style.display="block";$("mb").style.display="block";log("photo")};r.readAsDataURL(f);
+  var r=new FileReader();r.onload=function(){$("img").src=r.result;$("pol").hidden=false;$("mb").hidden=false;log("photo")};r.readAsDataURL(f);
 };
 $("ms").onclick=function(){var v=$("mt").value.trim();if(!v)return;log("message",v);$("mo").textContent="Илгээгдлээ 💗";$("ms").disabled=true;$("mt").disabled=true};
-/* Confetti */
+/* зүрх */
+function hearts(n,burst){for(var i=0;i<n;i++){var h=document.createElement("span");h.className="heart";h.textContent=["💗","💖","💕","🩷","💞","✨"][Math.random()*6|0];h.style.left=Math.random()*100+"vw";h.style.fontSize=(14+Math.random()*(burst?30:16))+"px";h.style.setProperty("--dx",(Math.random()*80-40)+"px");h.style.animationDuration=(burst?3+Math.random()*3:6+Math.random()*5)+"s";h.style.animationDelay=(burst?Math.random()*1.2:0)+"s";h.addEventListener("animationend",function(){this.remove()});document.body.appendChild(h)}}
+/* салют */
 var cv=$("cv"),cx=cv.getContext("2d"),ps=[],raf=0;
 function size(){cv.width=innerWidth;cv.height=innerHeight}size();addEventListener("resize",size);
-function confetti(){
-  if(reduce)return;
-  var cols=["#ff6b9d","#ffb3cf","#fff","#ffd166","#e84a82","#c9b6ff"];
-  for(var i=0;i<130;i++)ps.push({x:innerWidth/2,y:innerHeight*.45,vx:(Math.random()-.5)*16,vy:-Math.random()*16-4,s:5+Math.random()*7,c:cols[Math.random()*6|0],r:Math.random()*6,vr:(Math.random()-.5)*.4,l:1});
-  if(!raf)loop();
-}
-function loop(){
-  cx.clearRect(0,0,cv.width,cv.height);
-  ps=ps.filter(function(p){return p.l>0&&p.y<cv.height+20});
-  ps.forEach(function(p){
-    p.vy+=.28;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l-=.004;
-    cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.globalAlpha=Math.max(p.l,0);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/3,p.s,p.s*.6);cx.restore();
-  });
-  raf=ps.length?requestAnimationFrame(loop):0;
-}
+function burst(x,y){if(reduce)return;var c=["#ff7eb3","#ffd37a","#fff","#9ad0ff","#c9a6ff"][Math.random()*5|0];for(var i=0;i<60;i++){var a=Math.random()*6.283,v=2+Math.random()*5;ps.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:c})}if(!raf)loop()}
+function loop(){cx.clearRect(0,0,cv.width,cv.height);ps=ps.filter(function(p){return p.l>0});ps.forEach(function(p){p.vy+=.06;p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.l-=.012;cx.globalAlpha=Math.max(p.l,0);cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,2.3,0,6.283);cx.fill()});cx.globalAlpha=1;raf=ps.length?requestAnimationFrame(loop):0}
 </script>
 </body>
 </html>
