@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Хоёулаа тоглоё 🎮</title>
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;font-family:"Nunito",system-ui,sans-serif;color:#fff4fa;background:linear-gradient(180deg,#0e1030,#2a1550 60%,#5a1f5e) fixed;padding:20px 14px;text-align:center;padding-top:max(20px,env(safe-area-inset-top))}
+main{max-width:460px;margin:0 auto}
+h1{font-family:"Marck Script",cursive;font-weight:400;font-size:2.4rem;color:#ffd37a;margin:6px 0}
+button,input{font:inherit}
+.b{border:0;border-radius:999px;padding:13px 24px;font-weight:800;color:#fff;background:linear-gradient(135deg,#ff8fb4,#e84a82);cursor:pointer;margin:5px}
+.b:active{transform:scale(.95)}
+.card{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:16px;margin:12px 0}
+input{border-radius:12px;border:2px solid #ff7eb3;padding:12px;width:130px;text-align:center;text-transform:uppercase;font-weight:800;background:#fff;color:#4b1d3a}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px}.menu button{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;border-radius:16px;padding:16px 8px;font-weight:800;cursor:pointer}
+.top{display:flex;justify-content:space-between}.top button{background:none;border:0;color:#ffd37a;font-weight:800;cursor:pointer}
+.grid{display:grid;gap:6px;justify-content:center;margin:12px 0}
+.c{width:min(19vw,76px);height:min(19vw,76px);border-radius:14px;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:1.8rem;font-weight:800;cursor:pointer;padding:0}
+.R{background:#e8406f}.Y{background:#ffd37a}.x{color:#ff7eb3}.o{color:#9ad0ff}
+.big{font-size:1.3rem;font-weight:800;margin:10px 0}.tap{width:200px;height:200px;border-radius:50%;font-size:2.6rem;border:0;background:radial-gradient(circle at 35% 30%,#ffd0e1,#e8588a);cursor:pointer;touch-action:manipulation;color:#fff}
+#cd{color:#ffd37a;font-size:1.6rem;font-weight:800;letter-spacing:.2em}
+</style>
+</head>
+<body><main>
+<h1>Хоёулаа тоглоё 🎮</h1>
+<section id="home">
+  <div class="card"><p>Нэг нь өрөө үүсгээд кодыг нөгөөдөө явуулна. Хоёулаа өөр өөрийн утсаар тоглоно.</p>
+  <button class="b" id="mk">➕ Өрөө үүсгэх</button><p>эсвэл</p>
+  <input id="jc" maxlength="4" placeholder="КОД"> <button class="b" id="jn">Орох</button><p id="er"></p></div>
+</section>
+<section id="room" hidden>
+  <div class="card"><div>Өрөөний код: <b id="rc" style="font-size:1.6rem;color:#ffd37a;letter-spacing:.15em"></b></div><div id="pl"></div><div id="me"></div></div>
+  <div class="card" id="g"></div>
+</section>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)},ROOM="",ME=0,S={},LAST="",pend=0;
+function api(body){return fetch("/api/room",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d}})})}
+function join(code){ROOM=code.toUpperCase();var sl=sessionStorage.getItem("slot"+ROOM),b={code:ROOM,join:true};if(sl!==null)b.slot=+sl;
+  api(b).then(function(x){if(!x.ok){$("er").textContent="Өрөө дүүрсэн эсвэл алдаа гарлаа";return}
+  ME=x.d.slot;sessionStorage.setItem("slot"+ROOM,ME);S=x.d.s;$("home").hidden=true;$("room").hidden=false;history.replaceState(null,"","?r="+ROOM);render();setInterval(poll,900)}).catch(function(){$("er").textContent="Сүлжээний алдаа"})}
+function poll(){if(pend)return;fetch("/api/room?code="+ROOM).then(function(r){return r.json()}).then(function(d){if(pend)return;var j=JSON.stringify(d.s);if(j!==LAST){LAST=j;S=d.s;render()}}).catch(function(){})}
+function P(p){Object.assign(S,p);LAST="";render();pend++;api({code:ROOM,patch:p}).then(function(x){pend--;if(x.d.s){S=x.d.s;LAST=JSON.stringify(S);render()}}).catch(function(){pend--})}
+$("mk").onclick=function(){var a="ABCDEFGHJKLMNPQRSTUVWXYZ",c="";for(var i=0;i<4;i++)c+=a[Math.random()*a.length|0];join(c)};
+$("jn").onclick=function(){if($("jc").value.length>=3)join($("jc").value)};
+var q=location.search.match(/r=([A-Za-z0-9]+)/);if(q)join(q[1]);
+var ic=function(i){return ME===0?"🌙":"☀️"};
+function wn(b,W,H,n){var D=[[1,0],[0,1],[1,1],[1,-1]];for(var y=0;y<H;y++)for(var x=0;x<W;x++){var c=b[y*W+x];if(!c)continue;for(var d=0;d<4;d++){var k=1;while(k<n){var X=x+D[d][0]*k,Y=y+D[d][1]*k;if(X<0||Y<0||X>=W||Y>=H||b[Y*W+X]!==c)break;k++}if(k===n)return c}}return b.every(Boolean)?"draw":null}
+function sh(a){return a.sort(function(){return Math.random()-.5})}
+function st(g,sym){var m=ME?sym[1]:sym[0];if(g.w==="draw")return"🤝 Тэнцлээ";if(g.w)return g.w===m?"🎉 Та хожлоо!":"😅 Найз чинь хожлоо";return g.t===ME?"✨ Таны ээлж":"⏳ Найзын ээлж"}
+var QW=[["Далайн эрэг 🏖️","Уул 🏔️"],["Кино үзэх 🎬","Хамт хоол хийх 🍳"],["Өглөө эрт 🌅","Шөнө орой 🌙"],["Хөдөө амьдрах 🌾","Хотод амьдрах 🏙️"],["Бялуу 🍰","Пицца 🍕"],["Аялал 🧳","Гэртээ амрах 🛋️"],["Бичсэн захидал 💌","Хэлсэн үг 🗣️"],["Хавар 🌸","Өвөл ❄️"]];
+var TR=["Миний тухай хамгийн дуртай зүйлээ хэл","Анх биднийг уулзахад юу бодсон бэ?","Хамгийн ичмээр түүхээ хуваалц","Чиний хамгийн том мөрөөдөл юу вэ?"],DR=["Найздаа 3 сайхан үг хэл","Хамгийн сайн инээдэм дуураймалаа үзүүл","10 секунд бүжигл","Найзынхаа зургийг зур гэж дүрсэл"];
+var G={
+xo:{n:"❌⭕ Тик-так-тоу",init:function(){return{b:Array(9).fill(""),t:0,w:null}},
+ view:function(g){var h='<div class="big">'+st(g,["X","O"])+'</div><div class="grid" style="grid-template-columns:repeat(3,auto)">';g.b.forEach(function(v,i){h+='<button class="c '+(v==="X"?"x":"o")+'" data-a="c" data-v="'+i+'">'+v+'</button>'});return h+"</div>"},
+ act:function(a,v,g){if(g.w||g.b[v]||g.t!==ME)return;var b=g.b.slice();b[v]=ME?"O":"X";P({gs:{b:b,t:1-ME,w:wn(b,3,3,3)}})}},
+c4:{n:"🔴🟡 Дөрвөн холбоо",init:function(){return{b:Array(42).fill(""),t:0,w:null}},
+ view:function(g){var h='<div class="big">'+st(g,["R","Y"])+'</div><div class="grid" style="grid-template-columns:repeat(7,auto)">';g.b.forEach(function(v,i){h+='<button class="c '+v+'" style="width:min(11vw,52px);height:min(11vw,52px)" data-a="c" data-v="'+i%7+'"></button>'});return h+"</div>"},
+ act:function(a,v,g){if(g.w||g.t!==ME)return;var b=g.b.slice(),y=5;while(y>=0&&b[y*7+ +v])y--;if(y<0)return;b[y*7+ +v]=ME?"Y":"R";P({gs:{b:b,t:1-ME,w:wn(b,7,6,4)}})}},
+rps:{n:"✊✋✌️ Чулуу-Цаас-Хайч",init:function(){return{}},
+ view:function(g){var a=S.pk0,b=S.pk1,mine=S["pk"+ME],h='<div class="big">';if(a&&b){var B={"🪨":"✂️","✂️":"📄","📄":"🪨"};h+=a+" vs "+b+"<br>"+(a===b?"🤝 Тэнцлээ":(B[a]===b?(ME===0?"🎉 Хожлоо!":"😅 Хожигдлоо"):(ME===1?"🎉 Хожлоо!":"😅 Хожигдлоо")))+'</div><button class="b" data-a="rr">Дахин</button>'}else{h+=(mine?"Сонгосон "+mine+" — найзаа хүлээж байна...":"Сонголтоо хий")+'</div>';if(!mine)["🪨","✂️","📄"].forEach(function(e){h+='<button class="c" data-a="p" data-v="'+e+'">'+e+'</button>'})}return h},
+ act:function(a,v){if(a==="p"&&!S["pk"+ME]){var o={};o["pk"+ME]=v;P(o)}if(a==="rr")P({pk0:null,pk1:null})}},
+mem:{n:"🃏 Зураг тулгах",init:function(){return{c:sh("🍓🍒🌸🦋🐱🌙⭐🎈".split(/(?:)/u).concat("🍓🍒🌸🦋🐱🌙⭐🎈".split(/(?:)/u))),o:[],m:[],t:0,s:[0,0]}},
+ view:function(g){var h='<div class="big">'+(g.m.length===16?"🎉 "+(g.s[0]===g.s[1]?"Тэнцлээ":(g.s[ME]>g.s[1-ME]?"Та хожлоо!":"Найз хожлоо"))+" ":(g.t===ME?"✨ Таны ээлж":"⏳ Найзын ээлж"))+" · "+g.s[ME]+" : "+g.s[1-ME]+'</div><div class="grid" style="grid-template-columns:repeat(4,auto)">';g.c.forEach(function(v,i){var s=g.o.indexOf(i)>-1||g.m.indexOf(i)>-1;h+='<button class="c" data-a="f" data-v="'+i+'">'+(s?v:"❔")+'</button>'});return h+"</div>"},
+ act:function(a,v,g){v=+v;if(g.t!==ME||g.o.length>=2||g.o.indexOf(v)>-1||g.m.indexOf(v)>-1)return;var o=g.o.concat(v),n=Object.assign({},g,{o:o});P({gs:n});
+  if(o.length===2)setTimeout(function(){var g=S.gs,ok=g.c[o[0]]===g.c[o[1]],s=g.s.slice();if(ok)s[ME]++;P({gs:{c:g.c,o:[],m:ok?g.m.concat(o):g.m,t:ok?ME:1-ME,s:s}})},1100)}},
+tap:{n:"⚡ Хурдан дар",init:function(){return{}},
+ view:function(){var a=S.tp0||0,b=S.tp1||0,W=30,w=a>=W?0:(b>=W?1:-1);return'<div class="big">'+(w<0?"30 удаа хамгийн түрүүнд дар!":(w===ME?"🎉 Та хожлоо!":"😅 Найз хожлоо"))+'</div><div class="big">Та: '+(ME?b:a)+' · Найз: '+(ME?a:b)+'</div>'+(w<0?'<button class="tap" data-a="t">👆</button>':'<button class="b" data-a="tr">Дахин</button>')},
+ act:function(a){if(a==="t"&&(S.tp0||0)<30&&(S.tp1||0)<30){var o={};o["tp"+ME]=(S["tp"+ME]||0)+1;P(o)}if(a==="tr")P({tp0:0,tp1:0})}},
+wyr:{n:"🤔 Юуг сонгох вэ?",init:function(){return{q:0}},
+ view:function(g){var p=QW[g.q%QW.length],a=S.pk0,b=S.pk1,h='<div class="big">'+p[0]+'<br>эсвэл<br>'+p[1]+'</div>';if(a!=null&&b!=null)return h+'<div class="big">'+(a===b?"💞 Ижил сонгосон!":"😄 Өөр сонгосон")+'</div><button class="b" data-a="nx">Дараагийнх</button>';if(S["pk"+ME]!=null)return h+"<p>Найзаа хүлээж байна...</p>";return h+'<button class="b" data-a="p" data-v="0">1-р</button><button class="b" data-a="p" data-v="1">2-р</button>'},
+ act:function(a,v,g){if(a==="p"){var o={};o["pk"+ME]=+v;P(o)}if(a==="nx")P({gs:{q:g.q+1},pk0:null,pk1:null})}},
+td:{n:"💬 Үнэн эсвэл Үйлдэл",init:function(){return{t:0,c:""}},
+ view:function(g){var h='<div class="big">'+(g.t===ME?"Таны ээлж":"Найзын ээлж")+'</div>';if(g.c)return h+'<div class="big" style="color:#ffd37a">'+g.c+'</div><button class="b" data-a="nx">Дараагийнх</button>';return h+(g.t===ME?'<button class="b" data-a="k" data-v="t">Үнэн</button><button class="b" data-a="k" data-v="d">Үйлдэл</button>':"<p>Найзыг сонгохыг хүлээ...</p>")},
+ act:function(a,v,g){if(a==="k"&&g.t===ME){var L=v==="t"?TR:DR;P({gs:{t:g.t,c:(v==="t"?"Үнэн: ":"Үйлдэл: ")+L[Math.random()*L.length|0]}})}if(a==="nx")P({gs:{t:1-g.t,c:""}})}},
+num:{n:"🔢 Тоо таа (1-50)",init:function(){return{s:1+Math.random()*50|0,t:0,h:"",w:null}},
+ view:function(g){if(g.w!==null)return'<div class="big">'+(g.w===ME?"🎉 Та таалаа!":"😅 Найз таалаа")+" ("+g.s+')</div>';return'<div class="big">'+(g.t===ME?"✨ Таны ээлж":"⏳ Найзын ээлж")+'</div><div class="big">'+g.h+'</div>'+(g.t===ME?'<input id="ng" type="number" min="1" max="50"> <button class="b" data-a="g">Таах</button>':"")},
+ act:function(a,v,g){if(g.t!==ME||g.w!==null)return;var n=+$("ng").value;if(!n)return;P({gs:n===g.s?{s:g.s,t:g.t,h:"",w:ME}:{s:g.s,t:1-ME,h:n+(n<g.s?" → илүү их":" → илүү бага"),w:null}})}},
+mth:{n:"➕ Тооны уралдаан",init:function(){return{q:0,w:null}},
+ view:function(g){var x=(g.q*7+3)%12+2,y=(g.q*5+4)%11+2,o=g.q%3,h='<div class="big">'+x+(["+","−","×"][o])+y+" = ?</div>";if(g.w!==null)return h+'<div class="big">'+(g.w===ME?"🎉 Та түрүүлсэн!":"😅 Найз түрүүлсэн")+'</div><button class="b" data-a="nx">Дараагийнх</button>';return h+'<input id="ng" type="number"> <button class="b" data-a="a">Хариу</button>'},
+ act:function(a,v,g){if(a==="nx")P({gs:{q:g.q+1,w:null}});if(a==="a"&&g.w===null){var x=(g.q*7+3)%12+2,y=(g.q*5+4)%11+2,r=[x+y,x-y,x*y][g.q%3];if(+$("ng").value===r)P({gs:{q:g.q,w:ME}})}}},
+pig:{n:"🎲 Шоо (50 оноо)",init:function(){return{sc:[0,0],cur:0,t:0,d:0,w:null}},
+ view:function(g){if(g.w!==null)return'<div class="big">'+(g.w===ME?"🎉 Та хожлоо!":"😅 Найз хожлоо")+" · "+g.sc[ME]+" : "+g.sc[1-ME]+'</div>';return'<div class="big">Та '+g.sc[ME]+' : '+g.sc[1-ME]+' Найз</div><div class="big" style="font-size:3rem">'+(g.d?"🎲 "+g.d:"🎲")+'</div><div class="big">Энэ ээлжийн оноо: '+g.cur+'</div>'+(g.t===ME?'<button class="b" data-a="r">Шоо орхи</button><button class="b" data-a="h">Хадгал</button>':"<p>⏳ Найзын ээлж</p>")+'<p>1 буувал ээлжийн оноо алдагдана. Түрүүлж 50-д хүр!</p>'},
+ act:function(a,v,g){if(g.t!==ME||g.w!==null)return;var sc=g.sc.slice();if(a==="r"){var d=1+Math.random()*6|0;P({gs:d===1?{sc:sc,cur:0,t:1-ME,d:1,w:null}:{sc:sc,cur:g.cur+d,t:ME,d:d,w:null}})}if(a==="h"){sc[ME]+=g.cur;P({gs:{sc:sc,cur:0,t:1-ME,d:0,w:sc[ME]>=50?ME:null}})}}},
+nim:{n:"🍬 Чихэр 21",init:function(){return{n:21,t:0,w:null}},
+ view:function(g){if(g.w!==null)return'<div class="big">'+(g.w===ME?"🎉 Та хожлоо!":"😅 Найз хожлоо")+'</div>';var h='<div class="big">Үлдсэн: '+g.n+' 🍬</div><div class="big">'+(g.t===ME?"✨ Таны ээлж: 1-3 ав":"⏳ Найзын ээлж")+'</div>';if(g.t===ME)[1,2,3].forEach(function(k){if(k<=g.n)h+='<button class="b" data-a="k" data-v="'+k+'">'+k+'</button>'});return h+"<p>Сүүлийн чихрийг авсан нь хожигдоно!</p>"},
+ act:function(a,v,g){if(g.t!==ME||g.w!==null)return;var n=g.n-v;P({gs:n<=0?{n:0,t:ME,w:1-ME}:{n:n,t:1-ME,w:null}})}},
+kn:{n:"💞 Намайг мэдэх үү?",init:function(){return{q:0,t:0,a:null,g:null,s:0,c:0}},
+ view:function(g){var Q=QK[g.q%QK.length],h='<div class="big">'+Q[0]+'</div>',opt=function(act){Q[1].forEach(function(o,i){h+='<button class="b" data-a="'+act+'" data-v="'+i+'">'+o+'</button>'})};
+  if(g.a===null){if(g.t===ME){h+="<p>Өөрийнхөө хариуг сонго</p>";opt("pa")}else h+="<p>⏳ Найз хариулж байна...</p>"}
+  else if(g.g===null){if(g.t!==ME){h+="<p>Найз юу сонгосныг тааж үз 🔮</p>";opt("pg")}else h+="<p>⏳ Найз таах гэж байна...</p>"}
+  else h+='<div class="big">'+(g.a===g.g?"💘 Таарлаа!":"😅 Таараагүй")+'</div><p>Хариу: '+Q[1][g.a]+' · Таасан: '+Q[1][g.g]+'</p><p>Таарсан: '+g.s+' / '+g.c+'</p><button class="b" data-a="nx">Дараагийнх</button>';return h},
+ act:function(a,v,g){var o=Object.assign({},g);if(a==="pa"&&g.t===ME&&g.a===null)o.a=+v;else if(a==="pg"&&g.t!==ME&&g.g===null){o.g=+v;o.c=g.c+1;if(g.a===+v)o.s=g.s+1}else if(a==="nx"){o={q:g.q+1,t:1-g.t,a:null,g:null,s:g.s,c:g.c}}else return;P({gs:o})}},
+wc:{n:"🔗 Үгээр холбох",init:function(){return{w:["хайр"],t:0,l:null}},
+ view:function(g){var p=g.w[g.w.length-1],L=esc(g.w.join(" → "));if(g.l!==null)return'<div class="big">'+(g.l===ME?"😅 Та бууж өгсөн":"🎉 Та хожлоо!")+'</div><p>'+L+'</p>';return'<div class="big">'+esc(p)+'</div><p>"'+esc(p.slice(-1))+'" үсгээр эхэлсэн үг бич</p><p>'+L+'</p>'+(g.t===ME?'<input id="wi" style="text-transform:none" maxlength="20"> <button class="b" data-a="s">Илгээх</button><button class="b" data-a="gv">Тулсан 🏳️</button><p id="wm"></p>':"<p>⏳ Найзын ээлж</p>")},
+ act:function(a,v,g){if(g.t!==ME||g.l!==null)return;if(a==="gv")return P({gs:{w:g.w,t:g.t,l:ME}});var s=($("wi").value||"").trim().toLowerCase().slice(0,20),p=g.w[g.w.length-1],m=$("wm");if(s.length<2)return;if(s[0]!==p.slice(-1)){m.textContent="Буруу үсгээр эхэлсэн";return}if(g.w.indexOf(s)>-1){m.textContent="Энэ үг ашиглагдсан";return}P({gs:{w:g.w.concat(s),t:1-ME,l:null}})}},
+hm:{n:"🔤 Үг таах",init:function(){var W=["хайр","зүрх","бялуу","найз","баяр","инээд","салют","бэлэг","мөрөөдөл","цасан"];return{w:W[Math.random()*W.length|0],g:[],t:0}},
+ view:function(g){var bad=g.g.filter(function(l){return g.w.indexOf(l)<0}).length,ok=g.w.split("").every(function(l){return g.g.indexOf(l)>-1}),m=g.w.split("").map(function(l){return g.g.indexOf(l)>-1||bad>=7?l:"_"}).join(" ");var h='<div class="big" style="letter-spacing:.2em;font-size:2rem">'+m+'</div><div class="big">❌ '+bad+' / 7</div>';if(ok)return h+'<div class="big">🎉 Хоёулаа таалаа!</div>';if(bad>=7)return h+'<div class="big">😅 Алдлаа</div>';h+='<div class="big">'+(g.t===ME?"✨ Таны ээлж":"⏳ Найзын ээлж")+'</div>';if(g.t===ME)"абвгдеёжзийклмнопрстуфхцчшщъыьэюяүө".split("").forEach(function(l){if(g.g.indexOf(l)<0)h+='<button class="c" style="width:44px;height:44px;font-size:1.1rem" data-a="l" data-v="'+l+'">'+l+'</button>'});return h},
+ act:function(a,v,g){if(g.t!==ME||g.g.indexOf(v)>-1)return;P({gs:{w:g.w,g:g.g.concat(v),t:g.w.indexOf(v)>-1?ME:1-ME}})}},
+eq:{n:"😎 Эможи тааж",init:function(){return{q:0,w:null}},
+ view:function(g){var Q=QE[g.q%QE.length],h='<div class="big" style="font-size:3rem">'+Q[0]+'</div>';if(g.w!==null)return h+'<div class="big">'+(g.w===ME?"🎉 Та түрүүлсэн!":"😅 Найз түрүүлсэн")+" — "+Q[1]+'</div><button class="b" data-a="nx">Дараагийнх</button>';Q[2].forEach(function(o){h+='<button class="b" data-a="p" data-v="'+o+'">'+o+'</button>'});return h},
+ act:function(a,v,g){if(a==="nx")P({gs:{q:g.q+1,w:null}});if(a==="p"&&g.w===null&&v===QE[g.q%QE.length][1])P({gs:{q:g.q,w:ME}})}},
+lp:{n:"💘 Хайрын хувь",init:function(){return{r:null}},
+ view:function(g){if(g.r!==null)return'<div class="big" style="font-size:3rem">'+g.r+'% 💞</div><div class="big">'+esc(g.m)+'</div><p>Энэ зөвхөн тоглоом шүү 😄</p>';return'<p>Хоёр нэрээ бич</p><input id="n1" style="text-transform:none" maxlength="15"><br><input id="n2" style="text-transform:none;margin-top:8px" maxlength="15"><br><button class="b" data-a="go">Тооцоол</button>'},
+ act:function(a,v,g){var x=($("n1").value||"").trim().toLowerCase(),y=($("n2").value||"").trim().toLowerCase();if(!x||!y)return;var s=[x,y].sort().join("|"),h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%1000;P({gs:{r:80+h%21,m:x+" ❤️ "+y}})}}
+};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var QK=[["Миний хамгийн дуртай улирал?",["Хавар","Зун","Намар","Өвөл"]],["Миний дуртай хоол?",["Бууз","Пицца","Суши","Бялуу"]],["Миний хамгийн дуртай өнгө?",["Ягаан","Цэнхэр","Ногоон","Хар"]],["Миний хамгийн том мөрөөдөл?",["Аялах","Гэр бүл","Бизнес","Тайван амьдрал"]],["Би чөлөөт цагаараа?",["Кино үзнэ","Ном уншина","Спорт хийнэ","Унтана"]]];
+var QE=[["🍕🇮🇹","Пицца",["Пицца","Бууз","Шөл"]],["🌙⭐","Шөнө",["Өдөр","Шөнө","Өглөө"]],["❄️⛄","Өвөл",["Зун","Өвөл","Намар"]],["💍❤️","Хуримын бөгж",["Хуримын бөгж","Цаг","Зүүлт"]],["🎂🕯️","Төрсөн өдөр",["Хурим","Төрсөн өдөр","Шинэ жил"]],["✈️🧳","Аялал",["Ажил","Аялал","Сургууль"]],["🎄🎁","Шинэ жил",["Шинэ жил","Баяр наадам","Төрсөн өдөр"]]];
+var IDS=Object.keys(G);
+function render(){
+  $("rc").textContent=ROOM;$("pl").textContent=S.n>=2?"👫 Хоёулаа холбогдсон":"⏳ Найзаа хүлээж байна... кодыг явуул";$("me").textContent="Та: "+ic();
+  var g=$("g");if(!S.game||!G[S.game]){var h='<div class="big">Тоглоомоо сонго</div><div class="menu">';IDS.forEach(function(k){h+='<button data-a="play" data-v="'+k+'">'+G[k].n+'</button>'});g.innerHTML=h+"</div>";return}
+  g.innerHTML='<div class="top"><button data-a="menu">← Цэс</button><button data-a="again">🔄 Дахин</button></div>'+G[S.game].view(S.gs||{});
+}
+function start(id){P({game:id,gs:G[id].init(),pk0:null,pk1:null,tp0:0,tp1:0})}
+$("g").onclick=function(e){var b=e.target.closest("[data-a]");if(!b)return;var a=b.dataset.a,v=b.dataset.v;
+  if(a==="play")return start(v);if(a==="again")return start(S.game);if(a==="menu")return P({game:null,gs:null});
+  G[S.game].act(a,v,S.gs||{})};
+</script>
+</body>
+</html>
